@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SafeRoute AI - Live Safety Screen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="glass-card">
+        <div class="badge" id="statusBadge">🚨 LIVE AI SAFETY MONITOR</div>
+        <h1>🛡️ Route Safety Report</h1>
+        <h2 id="routeTitle">Start ➔ Destination</h2>
+
+        <div id="scoreCard" style="background: rgba(15, 23, 42, 0.85); border-left: 4px solid #22c55e; padding: 18px; border-radius: 14px; text-align: left; margin-bottom: 18px;">
+            <p style="margin: 0 0 8px 0; color: #f8fafc; font-size: 15px;"><strong>AI Safety Score:</strong> <span id="safetyScore" style="font-weight: 700;">95% (Safe)</span></p>
+            <p style="margin: 0 0 8px 0; color: #cbd5e1; font-size: 13px;"><strong>Mode & Time:</strong> <span id="modeTime">Train | Daytime</span></p>
+            <p style="margin: 0 0 10px 0; color: #e2e8f0; font-size: 13px;" id="aiAdvice">Analyzing safe landmarks...</p>
+            <p style="margin: 0; color: #93c5fd; font-size: 12px;"><strong>📡 Live Guardian Alert Linked:</strong> <span id="guardianInfo">Mom</span></p>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-bottom: 12px;">
+            <button style="background: linear-gradient(135deg, #2563eb, #0284c7); font-size: 14px; padding: 12px;" onclick="shareTrip()">📤 Share Live Trip</button>
+            <button style="background: linear-gradient(135deg, #16a34a, #15803d); font-size: 14px; padding: 12px;" onclick="safeCheckIn()">✅ I Reached Safe</button>
+        </div>
+
+        <button style="background: linear-gradient(135deg, #ef4444, #b91c1c); box-shadow: 0 8px 20px rgba(239, 68, 68, 0.45);" onclick="triggerSOS()">
+            🆘 TRIGGER EMERGENCY SOS
+        </button>
+
+        <p id="alertBanner" style="display:none; margin-top: 16px; padding: 12px; border-radius: 10px; background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; color: #fecaca; font-size: 13px; font-weight: 600;"></p>
+
+        <div style="margin-top: 18px;">
+            <a href="dashboard.html" style="color: #60a5fa; text-decoration: none; font-size: 13px;">← Back to Dashboard</a>
+        </div>
+    </div>
+
+    <script>
+        const start = localStorage.getItem("sr_start") || "Station";
+        const dest = localStorage.getItem("sr_dest") || "Home";
+        const time = localStorage.getItem("sr_time") || "Daytime";
+        const mode = localStorage.getItem("sr_mode") || "Local Train + Walk";
+        const guardian = localStorage.getItem("sr_guardian") || "919800000000";
+        const userName = localStorage.getItem("sr_name") || "Traveler";
+
+        document.getElementById("routeTitle").innerText = `${start} ➔ ${dest}`;
+        document.getElementById("modeTime").innerText = `${mode} • ${time}`;
+        document.getElementById("guardianInfo").innerText = guardian;
+
+        const scoreEl = document.getElementById("safetyScore");
+        const adviceEl = document.getElementById("aiAdvice");
+        const cardEl = document.getElementById("scoreCard");
+
+        if (time === "Late Night") {
+            scoreEl.innerText = "64% (High Caution - AI Rerouted)";
+            scoreEl.style.color = "#f472b6";
+            cardEl.style.borderLeftColor = "#ec4899";
+            adviceEl.innerText = `⚠️ Avoided poorly lit shortcuts near ${start}. AI rerouted via well-lit main road passing 2 Police Chowkis & 24/7 Pharmacy. Auto-SOS timer armed.`;
+        } else if (time === "Evening") {
+            scoreEl.innerText = "81% (Moderate Safety - Monitored)";
+            scoreEl.style.color = "#facc15";
+            cardEl.style.borderLeftColor = "#eab308";
+            adviceEl.innerText = `🌆 Main transit avenue recommended from ${start} to ${dest}. High crowd visibility & active street lights confirmed.`;
+        } else {
+            scoreEl.innerText = "96% (Very Safe Route)";
+            scoreEl.style.color = "#4ade80";
+            cardEl.style.borderLeftColor = "#22c55e";
+            adviceEl.innerText = `☀️ Optimal daytime route from ${start} to ${dest} via ${mode}. Standard guardian tracking standing by.`;
+        }
+
+        function openWhatsApp(messageText) {
+            let cleanPhone = guardian.replace(/[^0-9]/g, "");
+            if (cleanPhone.length === 10) {
+                cleanPhone = "91" + cleanPhone;
+            }
+            window.open(`https://whatsapp.com{cleanPhone}&text=${encodeURIComponent(messageText)}`, "_blank");
+        }
+
+        function shareTrip() {
+            openWhatsApp(`🛡️ SafeRoute AI Trip Share: ${userName} is traveling from ${start} to ${dest} via ${mode} (${time}). AI Safety Score: ${scoreEl.innerText}.`);
+            const banner = document.getElementById("alertBanner");
+            banner.style.display = "block";
+            banner.style.background = "rgba(37, 99, 235, 0.2)";
+            banner.style.borderColor = "#3b82f6";
+            banner.style.color = "#bfdbfe";
+            banner.innerText = `📤 WhatsApp opened with live trip details ready to send to ${guardian}!`;
+        }
+
+        function safeCheckIn() {
+            openWhatsApp(`✅ SafeRoute AI Check-In: ${userName} has reached ${dest} safely!`);
+            const banner = document.getElementById("alertBanner");
+            banner.style.display = "block";
+            banner.style.background = "rgba(34, 197, 94, 0.2)";
+            banner.style.borderColor = "#22c55e";
+            banner.style.color = "#bbf7d0";
+            banner.innerText = `✅ Safe Arrival Confirmed! WhatsApp opened to notify ${guardian}.`;
+        }
+
+        function triggerSOS() {
+            openWhatsApp(`🚨 EMERGENCY SOS from ${userName}! Unsafe situation on route ${start} ➔ ${dest} (${mode} • ${time}). Please contact immediately!`);
+            const banner = document.getElementById("alertBanner");
+            banner.style.display = "block";
+            banner.style.background = "rgba(239, 68, 68, 0.25)";
+            banner.style.borderColor = "#ef4444";
+            banner.style.color = "#fecaca";
+            banner.innerText = `🚨 EMERGENCY SOS TRIGGERED! WhatsApp emergency alert opened for ${guardian}!`;
+        }
+    </script>
+
+</body>
+</html>

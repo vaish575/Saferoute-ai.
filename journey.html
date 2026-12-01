@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SafeRoute AI - Journey Details</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="glass-card">
+        <div class="badge">STEP 3 OF 3 • ROUTE ANALYZER</div>
+        <h1>🗺️ Journey Details</h1>
+        <h2>Where are you heading tonight?</h2>
+        <p>Enter your pickup, drop-off, and travel time so our AI can score route safety.</p>
+
+        <form onsubmit="saveJourney(event)">
+            <input type="text" id="startLoc" placeholder="Start Point (e.g., Dadar Station)" required>
+            <input type="text" id="destLoc" placeholder="Destination (e.g., Dombivli Home)" required>
+            <select id="travelTime">
+                <option value="Daytime">☀️ Daytime (6:00 AM - 7:00 PM)</option>
+                <option value="Evening">🌆 Evening (7:00 PM - 10:00 PM)</option>
+                <option value="Late Night">🌙 Late Night (10:00 PM - 5:00 AM)</option>
+            </select>
+            <select id="transportMode">
+                <option value="Local Train + Walk">🚆 Local Train + Walking</option>
+                <option value="Auto Rickshaw / Cab">🛺 Auto Rickshaw / Cab</option>
+                <option value="City Bus">🚌 City Bus</option>
+            </select>
+            <button type="submit">Analyze Route Safety ➔</button>
+        </form>
+    </div>
+
+    <script>
+        function saveJourney(event) {
+            event.preventDefault();
+            localStorage.setItem("sr_start", document.getElementById("startLoc").value);
+            localStorage.setItem("sr_dest", document.getElementById("destLoc").value);
+            localStorage.setItem("sr_time", document.getElementById("travelTime").value);
+            localStorage.setItem("sr_mode", document.getElementById("transportMode").value);
+            window.location.href = "safety.html";
+        }
+    </script>
+
+</body>
+</html>

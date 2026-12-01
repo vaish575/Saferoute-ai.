@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SafeRoute AI - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="glass-card">
+        <div class="badge">STEP 1 OF 3 • ACCOUNT & GUARDIAN</div>
+        <h1>🔐 Traveler Login</h1>
+        <h2>Connect your emergency guardian</h2>
+        <p>Your parent or trusted contact receives automatic alerts if you deviate from your safe route.</p>
+
+        <form onsubmit="saveUser(event)">
+            <input type="text" id="userName" placeholder="Your Full Name" required>
+            <input type="email" placeholder="Your College / Personal Email" required>
+            <input type="tel" id="guardianPhone" placeholder="Parent / Guardian Phone (+91...)" required>
+            <button type="submit">Continue to Dashboard ➔</button>
+        </form>
+    </div>
+
+    <script>
+        function saveUser(event) {
+            event.preventDefault();
+            localStorage.setItem("sr_name", document.getElementById("userName").value);
+            localStorage.setItem("sr_guardian", document.getElementById("guardianPhone").value);
+            window.location.href = "dashboard.html";
+        }
+    </script>
+
+</body>
+</html>
